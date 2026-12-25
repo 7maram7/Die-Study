@@ -2,6 +2,8 @@
 
 **A free Mac app that helps numismatists find which coins were struck from the same dies, using photos.**
 
+### [📖 Instructions with pictures](https://7maram7.github.io/Die-Study/)  ·  [⬇️ Download the app](../../releases/latest)
+
 You choose a folder of coin photos. The app compares every coin with every other, on both sides, and proposes the dies. You check the proposals with overlay and blink, and decide. Then the same study shows you die links, the likely sequence of the dies, and estimates of how many dies there were.
 
 ![The main window: dies on the left, the coins of a die in the middle, two coins laid over each other on the right](docs/images/overlay-wide.jpg)
@@ -72,7 +74,7 @@ An older macOS, or you prefer to run the code yourself? See [Run it from the sou
 
 ## Instructions
 
-Everything is explained with pictures: in the app under **Study › Instructions**, or before you install anything in `Die-Study-Instructions.html` from [Releases](../../releases/latest). Download it and open it in your browser.
+Everything is explained with pictures: in the app under **Study › Instructions**, or [on this web page](https://7maram7.github.io/Die-Study/). To read them without internet, download `Die-Study-Instructions.html` from [Releases](../../releases/latest).
 
 ## Feedback
 
