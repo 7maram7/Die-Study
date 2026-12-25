@@ -1,0 +1,19 @@
+name: Feedback after a first try
+description: You tried Die Study with your coins. How did it go?
+title: "Feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for trying Die Study. Answer only what you like. Please do not post photos that you may not share.
+  - type: input
+    attributes: {label: "Which coins did you study, and about how many?", placeholder: "For example: 120 silver drachms of one mint"}
+  - type: textarea
+    attributes: {label: "Where did you get stuck, or did not know what to click?"}
+  - type: textarea
+    attributes: {label: "How good were the proposed dies?", description: "Did the app join coins that do not belong together, or leave coins of one die apart?"}
+  - type: textarea
+    attributes: {label: "What did you look for and not find?"}
+  - type: textarea
+    attributes: {label: "Would you use it for a publication? If not, what is missing?"}
+  - type: input
+    attributes: {label: "Your Mac, if you know it", placeholder: "For example: MacBook Air M2, macOS 26"}

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Study: instructions</title>
+<meta name="description" content="How to use Die Study, a free Mac app that helps numismatists find the dies of coins from photos.">
+<style>
+:root{--text:#1f2a36;--muted:#6b7580;--line:#e2e4e8;--bg:#fff;--side:#f5f5f7;--blue:#0a5fd0;--sel:#dce8fb;--tip:#f2f7ff;--mark:#d9480f}
+@media (prefers-color-scheme:dark){:root{--text:#e7eaee;--muted:#9aa4af;--line:#343a42;--bg:#16191d;--side:#1d2126;--blue:#6fb0ff;--sel:#263a57;--tip:#1c2735;--mark:#e8703a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:fixed;inset:0 auto 0 0;width:270px;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:22px 14px 40px;font-size:14px}
+nav h2{font-size:18px;margin:0 10px 2px}nav p{margin:0 10px 14px;color:var(--muted);font-size:12.5px}
+nav h3{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:18px 10px 4px;font-weight:600}
+nav a{display:block;color:var(--text);padding:4px 10px;border-radius:6px}nav a:hover{background:var(--line);text-decoration:none}nav a.on{background:var(--sel);font-weight:600}
+main{margin-left:270px;padding:40px 48px 120px;max-width:1010px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}.lead{font-size:18px;color:var(--muted);margin:0 0 26px}
+section{padding-top:14px;margin-top:44px;border-top:1px solid var(--line)}
+section h2{font-size:25px;margin:18px 0 10px;line-height:1.25}h4{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 13px;max-width:74ch}ul,ol{max-width:72ch;padding-left:24px;margin:0 0 14px}li{margin:5px 0}
+figure{margin:18px 0 22px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(20,30,50,.10)}figcaption{color:var(--muted);font-size:13.5px;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,467px) 1fr;gap:28px;align-items:start}.two figure{margin-top:4px}
+.nums{list-style:none;padding:0;counter-reset:n}.nums li{counter-increment:n;position:relative;padding-left:36px;margin:9px 0;min-height:24px}
+.nums li::before{content:counter(n);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font:600 13px/24px -apple-system,sans-serif;text-align:center}
+b,strong{font-weight:600}.b{font-weight:600;white-space:nowrap}
+kbd{font:600 13px/1 -apple-system,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--side);white-space:nowrap}
+code{font:13.5px ui-monospace,Menlo,monospace;background:var(--side);padding:1px 5px;border-radius:4px}
+pre{font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--side);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+.tip{background:var(--tip);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:11px 16px;margin:16px 0;max-width:76ch}.tip p:last-child{margin:0}
+.wrap{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 18px 8px 0;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--muted);font-weight:600}td:first-child{white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:9px 0;max-width:78ch}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 6px}
+footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+#menu{display:none}
+@media (max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}nav .list{display:none}nav.open .list{display:block}#menu{display:inline-block;margin:0 10px;font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}main{margin:0;padding:26px 18px 80px}.two{grid-template-columns:1fr}h1{font-size:28px}}
+@media print{nav{display:none}main{margin:0;max-width:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<nav id="nav">
+<h2>Die Study</h2><p>Instructions, version 0.9</p><button id="menu" type="button">Topics</button>
+<div class="list">
+<h3>Start here</h3>
+<a href="#what">What it does</a><a href="#install">Install and first opening</a><a href="#quick">Quick start with example coins</a><a href="#way">The way through a study</a><a href="#real">A real study</a>
+<h3>Photos and studies</h3>
+<a href="#photos">How the photos can look</a><a href="#new">Start a new study</a><a href="#pause">Pause and continue</a><a href="#open">Open a study</a><a href="#add">Add coins later</a><a href="#rename">Move, rename or delete photos</a>
+<h3>Finding the dies</h3>
+<a href="#dies">The Dies page</a><a href="#find">Find a coin</a><a href="#compare">Compare two coins</a><a href="#judge">Same die or not?</a><a href="#strong">Accept strong matches</a><a href="#review">To Review</a><a href="#other">One coin against other dies</a><a href="#move">Move coins, join and split dies</a><a href="#undo">Undo</a>
+<h3>Special cases</h3>
+<a href="#swap">Obverse and reverse swapped</a><a href="#hand">Line up by hand</a><a href="#specimen">Same specimen, two photos</a><a href="#recut">Re-engraved dies</a><a href="#star">Best example ★</a>
+<h3>When the dies are done</h3>
+<a href="#stages">Stages of a die</a><a href="#sequence">Sequence</a><a href="#links">Links</a><a href="#numbers">What the numbers mean</a><a href="#names">Die names</a><a href="#export">Export</a>
+<h3>Help</h3>
+<a href="#help">Problems and answers</a><a href="#keys">Keys and mouse</a><a href="#words">Words used here</a><a href="#files">Where everything is saved</a><a href="#how">How the app decides</a><a href="#feedback">Tell us what you think</a><a href="#credits">Credits and licence</a>
+</div>
+</nav>
+<main>
+<h1>Die Study</h1>
+<p class="lead">A free Mac app that helps you find which coins were struck from the same dies, using photos.</p>
+<figure><img src="images/overlay-wide.jpg" width="1280" height="832" alt="The main window: dies on the left, the coins of a die in the middle, two coins laid over each other on the right"><figcaption>The main window: the dies, the coins of one die, and two coins laid over each other. All its parts are explained under <a href="#dies">The Dies page</a>.</figcaption></figure>
+
+<section id="what"><h2>What it does</h2>
+<p>You give the app a folder of coin photos. It compares every coin with every other coin, on both sides, and puts the coins that look like products of one die together. Then <b>you</b> check its proposals. The app counts, lines up and shows; the decisions are yours, and you can change every one of them.</p>
+<p>When the dies are settled, the same study shows you:</p>
+<ul>
+<li><a href="#stages">Stages</a>: did an obverse die change while it was in use (a crack, a repair, a re-cut)?</li>
+<li><a href="#sequence">Sequence</a>: in what order were the dies probably used?</li>
+<li><a href="#links">Links</a>: which obverse dies were used with which reverse dies, as a network, a table and a classic die-link diagram.</li>
+<li><a href="#numbers">Numbers</a>: how many dies there probably were in all, and how many you have already seen.</li>
+</ul>
+<p>Some words, such as singleton or die link, are explained under <a href="#words">Words used here</a>.</p>
+<p>Everything happens on your Mac. No photo is uploaded, no account is needed, and your photos are not changed (the one exception is a button that says so, see <a href="#swap">Obverse and reverse swapped</a>).</p>
+<div class="tip"><p>Most pictures show <a href="#real">a real study</a>, deniers of Levon V. Where a page needs something that these coins do not have, such as a die that was cut again, you see invented coins, drawn by a program. They are also the ones in the <a href="#quick">quick start</a>.</p></div>
+</section>
+
+<section id="install"><h2>Install and first opening</h2>
+<p><b>You need</b> a Mac with an Apple chip (M1 or newer) and macOS 26 or newer. To see what you have, click the Apple menu, then <span class="b">About This Mac</span>.</p>
+<ol>
+<li>Download <code>Die-Study-Mac.zip</code> from <b>Releases</b> on the page where you found Die Study.</li>
+<li>Double-click the zip. You get <b>Die Study</b>. Drag it into your <b>Applications</b> folder.</li>
+<li>Open it. The first time, the Mac says that it cannot check the app. That happens with every app whose maker is not registered with Apple. Click <span class="b">Done</span>.</li>
+<li>Open <b>System Settings › Privacy &amp; Security</b> and scroll down. Next to the line about Die Study, click <span class="b">Open Anyway</span>, and confirm with your password or Touch ID.</li>
+<li>When you choose your photos, the Mac may ask whether Die Study may open files in your Documents, Desktop or Downloads folder, or on another disk. Click <span class="b">Allow</span>, otherwise the app cannot see the photos.</li>
+</ol>
+<p>You do this once. After that the app opens like any other. If you would rather not trust a ready-made app, you can run it from its source code instead; the steps are in the README.</p>
+<p>The first start takes longer than the later ones.</p>
+</section>
+
+<section id="quick"><h2>Quick start with example coins</h2>
+<p>This takes about ten minutes and shows you nearly everything.</p>
+<ol>
+<li>Download <code>Example-coins.zip</code> from the same page and double-click it. It holds 46 invented coins.</li>
+<li>Open Die Study, click <span class="b">New study</span>, then <span class="b">Choose folder…</span> and pick the folder <b>Example coins</b>.</li>
+<li>Check that the obverses (a head) are in the upper row and the reverses (an ear of wheat) in the lower one. Click <span class="b">Start</span>. It takes about a minute.</li>
+<li>The study opens. Click a coin, then another. On the right, try <span class="b">Overlay</span> and <span class="b">Blink</span>.</li>
+<li>At the bottom left, open the groups under <b>To Review</b> and click a line. Compare the two coins and answer <span class="b">✓ Same die</span> or <span class="b">✗ Different dies</span>. Do the same for <b>Reverse</b>.</li>
+<li>Look at <b>Stages</b>, <b>Sequence</b> and <b>Links</b> at the top left.</li>
+</ol>
+<p>For a study of your own coins, go on with <a href="#way">The way through a study</a>.</p>
+<details><summary>Show me the right answers</summary>
+<p>There are 7 obverse and 13 reverse dies. In our run the app found 7 and 14, with these things left for the reviewer (the die numbers may differ a little on your Mac):</p>
+<ul>
+<li><b>Ob 4</b> holds a coin of another die: <b>coin 43</b>. It is the only coin of its dies, on both sides.</li>
+<li><b>Ob 2</b> and <b>Ob 5</b> are one die that was cut again: use <a href="#recut">Same die, re-engraved…</a></li>
+<li><b>Coin 02</b> is alone in a reverse die, but belongs to the die of coins 01, 33, 34 and 35.</li>
+<li><b>Ob 1</b> cracked while it was in use. Under <a href="#stages">Stages</a> you can find three stages: no crack, a short crack, a long one.</li>
+</ul></details>
+</section>
+
+<section id="way"><h2>The way through a study</h2>
+<p>You need not follow this order, but it saves work. Each step makes the next one shorter.</p>
+<ol>
+<li><b>Start the study</b> and let the app compare the coins. See <a href="#new">Start a new study</a>.</li>
+<li><b>Put swapped photos right.</b> If To Review has a group <i>Sides swapped?</i>, do it first, because such a coin cannot match anything. See <a href="#swap">Obverse and reverse swapped</a>.</li>
+<li><b>Join what is beyond doubt</b> with <a href="#strong">Accept strong matches</a>.</li>
+<li><b>Go through <a href="#review">To Review</a></b>, first for the obverse, then for the reverse. This is the main work.</li>
+<li><b>Look at the coins that are still alone.</b> On the <a href="#links">Links</a> page, a click on the first bar lists the dies with one coin. <a href="#other">Compare each with the other dies</a>.</li>
+<li><b>Look through every die once.</b> Do all its coins belong together? Mark the <a href="#star">best example</a> as you go.</li>
+<li><b>See the results</b>: <a href="#stages">Stages</a>, <a href="#sequence">Sequence</a>, <a href="#links">Links</a>. If something looks odd there, for example one coin that links two large groups, check that coin again.</li>
+<li><b><a href="#export">Export</a></b> the photos by die, the tables and the charts.</li>
+</ol>
+<p>You can stop after any step and go on another day.</p>
+</section>
+
+<section id="real"><h2>A real study: deniers of Levon V</h2>
+<p>Most pictures on this page come from a finished study: <b>79 billon deniers of Levon V</b>, king of Cilician Armenia (1374–1375). They are small, often worn or weakly struck, and the dies look much alike. So this is a hard test, not an easy one.</p>
+<figure><img src="images/network-photos.jpg" width="1280" height="832" loading="lazy" alt="The largest group of linked dies in the study of Levon V"><figcaption>The largest group of linked dies: 8 obverse and 18 reverse dies.</figcaption></figure>
+<h4>What the app found alone, and what the numismatist changed</h4>
+<p>We let the app compare the 79 photos once more from the beginning, which took about a minute, and set its first proposal beside the finished study.</p>
+<div class="wrap"><table>
+<tr><th></th><th>Obverse</th><th>Reverse</th></tr>
+<tr><td>Dies proposed by the app</td><td>22</td><td>42</td></tr>
+<tr><td>Dies in the finished study</td><td>28</td><td>48</td></tr>
+<tr><td>Dies that were right from the start, with all their coins</td><td>14 of 28</td><td>24 of 48</td></tr>
+<tr><td>Pairs of coins of one die that the app had joined</td><td>86 of 100</td><td>62 of 100</td></tr>
+<tr><td>Pairs joined by the app that were right</td><td>78 of 100</td><td>68 of 100</td></tr>
+</table></div>
+<p>So half of the dies needed no change. For the other half the app showed where to look, and the eye decided.</p>
+<h4>What came out</h4>
+<ul>
+<li>Of the 28 obverse dies, 20 are linked with another one through a shared reverse die.</li>
+<li>From these coins, about 43 obverse dies were probably used in all (between 34 and 55). The app calls this estimate rough, because many dies are known from one coin only.</li>
+</ul>
+</section>
+
+<section id="photos"><h2>How the photos can look</h2>
+<p>Put the photos of the coins you want to compare in one folder. The app reads <b>jpg, png, tif and webp</b>.</p>
+<div class="wrap"><table>
+<tr><th>Your photos</th><th>What the app needs</th></tr>
+<tr><td>Both sides in one photo</td><td>Obverse on the <b>left</b>, reverse on the <b>right</b>. The app cuts them apart by itself.</td></tr>
+<tr><td>One photo for each side</td><td>The same name with <b>o</b> or <b>r</b> after the number: <code>coin-12o.jpg</code> and <code>coin-12r.jpg</code>. Or the same name in two folders called <code>OBVs</code> and <code>REVs</code>.</td></tr>
+<tr><td>Only one side</td><td>Fine too, for example a study of reverses only.</td></tr>
+</table></div>
+<p>You can mix these in one folder. A photo with both sides and its own cut-outs count as one coin.</p>
+<h4 id="subfolders">Subfolders come in too</h4>
+<p>The app takes in <b>every photo in the folder you choose and in all the folders inside it</b>, however deep. So you can keep your photos sorted by sale, collection or year:</p>
+<pre>Silver coins                 ← choose this one
+├─ coin 01.jpg
+├─ Auction 2019
+│  ├─ lot 0112.jpg
+│  └─ lot 0113.jpg
+└─ Museum
+   └─ Cabinet 3
+      └─ inv 5521.jpg        ← comes in as well</pre>
+<ul>
+<li>How you sort them into folders does not change the dies the app proposes. It only looks at the pictures.</li>
+<li><b>Choose the right folder.</b> If you choose a folder that also holds other types, those coins come in too.</li>
+<li>To keep some photos out, move them out of the folder before you start.</li>
+<li><b>Every coin needs its own file name</b>, also across folders. The app knows a coin by its name. Of two photos called <code>1.jpg</code> in two folders, only one comes in. The app tells you, so you can rename the other one.</li>
+<li>Left out by themselves: the app’s own “Die Study” folder and folders made by <a href="#export">Export</a>.</li>
+</ul>
+<p>Two kinds of folders can help you, if you like:</p>
+<ul>
+<li>You already know that some coins share a die? Put them in a folder called <code>same obv die 1</code> or <code>same rev die 1</code>. The app lists them under <a href="#review">To Review</a>, so you can confirm it.</li>
+<li>One folder for each type, directly in the photo folder: if one obverse die was used for two types, the app can help you to find <a href="#types">which type came first</a>.</li>
+</ul>
+<h4>For the best results</h4>
+<ul>
+<li>Use a plain light or dark background, with the whole coin in the picture.</li>
+<li>The app brings every coin to 800 pixels across, so a coin of that size or larger keeps all its detail. Very small pictures give few matches.</li>
+<li>Different light, colour, wear and rotation are fine. That is what the app is made for.</li>
+<li>Give the files good names, because the app shows them everywhere: a catalogue number, or the sale and lot. You can still <a href="#rename">rename them later</a>.</li>
+<li>Study coins together that could share a die: one type, or several types with the same obverse or the same reverse design. Coins that have no side in common only cost time.</li>
+</ul>
+</section>
+
+<section id="new"><h2>Start a new study</h2>
+<p>Click <span class="b">Study › New study</span> and choose the folder with your photos. Photos in its <a href="#subfolders">subfolders</a> come in too.</p>
+<figure><img src="images/new-study.jpg" width="1280" height="832" loading="lazy" alt="The New study page"></figure>
+<p>The app looks through the folder and its subfolders. It shows how many coins it found, in how many folders, and how it reads your photos.</p>
+<figure><img src="images/photos-found.jpg" width="1280" height="832" loading="lazy" alt="79 coins found in 2 folders, obverses in the upper row and reverses in the lower row"></figure>
+<ul>
+<li><b>Is each side in the right row?</b> If not, click <span class="b">Not right? Change…</span> and say how your photos look.</li>
+<li><b>Study name</b>: the name of the folder, unless you type another.</li>
+<li><b>Saved in</b>: a folder called “Die Study” inside your photo folder. You can choose another place.</li>
+<li><b>Start</b>: the time next to it is an estimate for your Mac.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Coins, both sides</th><th>Rough time (Mac with M4 chip)</th></tr>
+<tr><td>50</td><td>half a minute</td></tr><tr><td>200</td><td>8 minutes</td></tr><tr><td>500</td><td>three quarters of an hour</td></tr><tr><td>1,000</td><td>3 hours</td></tr>
+</table></div>
+<p>Above 1,200 coins the app first looks for the 60 most promising partners of each coin and compares only those in detail. That is much faster, and a match can now and then be missed.</p>
+</section>
+
+<section id="pause"><h2>Pause and continue</h2>
+<figure><img src="images/running.jpg" width="1280" height="832" loading="lazy" alt="A study while it is running, with the time that is left"></figure>
+<p>You can keep using the Mac while it works. With <span class="b">‹ Back to …</span> you can also go on with another study in the meantime.</p>
+<p>Click <span class="b">Pause</span> whenever you like. The progress is saved, also when you quit the app. Later, a paused study waits for you on the New study page, with a <span class="b">Continue</span> button.</p>
+<figure><img src="images/paused-list.jpg" width="880" height="530" loading="lazy" alt="A paused study in the list, with Remove and Continue"></figure>
+</section>
+
+<section id="open"><h2>Open a study</h2>
+<figure><img src="images/open.jpg" width="686" height="230" loading="lazy" alt="The window with the recent studies"></figure>
+<p>When the app starts, it lists your recent studies. Double-click one. For a study that is not in the list, click <span class="b">Open another study…</span> and choose the folder that contains the file <code>study.json</code> (usually “Die Study” inside the photo folder).</p>
+<p>While a study is open, use <span class="b">Study › Open…</span> in the same way.</p>
+<p>There is no Save button. Every answer is saved at once.</p>
+</section>
+
+<section id="add"><h2>Add coins later</h2>
+<p>Put new photos into the photo folder, or into any folder inside it. The app finds them when you open the study, or after a short while when it is open.</p>
+<figure><img src="images/new-photos.jpg" width="520" height="416" loading="lazy" alt="Five new photos found: add them?"></figure>
+<p>Or use <span class="b">Study › Add coins…</span> and choose photos from anywhere; they are copied into the photo folder. Your dies and answers stay as they are. The new coins are listed under <i>New specimens</i> in To Review.</p>
+<p>A new photo needs a name that is not in the study yet. Otherwise the app cannot tell the two coins apart. It leaves the new photo out and says so. Give it another name in Finder, and the app offers it as a new photo.</p>
+</section>
+
+<section id="rename"><h2>Move, rename or delete photos</h2>
+<p>You can go on tidying your photos in Finder while you work on a study. The app follows you.</p>
+<ul>
+<li><b>Moving</b> a photo to another folder inside the photo folder is fine. The app finds it again.</li>
+<li><b>Renaming</b> photos is fine, one or all of them. The app notices it and asks whether to use the new names. Click <span class="b">Use the new names</span>, and the dies and your answers stay as they are.</li>
+<li><b>Editing</b> a photo (cropping, for example) is fine. The app notices it and offers to compare the coin again. But do not edit and rename a photo at the same time: then the app cannot know that it is the same one, and offers it as a new coin.</li>
+<li><b>Deleting</b> a photo, or moving it out of the photo folder, takes the coin out of the study about ten minutes later. If many photos are missing at once, the app supposes that a disk or a cloud folder is not connected, and takes nothing out.</li>
+</ul>
+</section>
+
+<section id="dies"><h2>The Dies page</h2>
+<figure><img src="images/dies-page.jpg" width="1280" height="832" loading="lazy" alt="The Dies page with ten numbered places"></figure>
+<ol class="nums">
+<li><b>The four pages of a study</b>: Dies, Stages, Sequence, Links.</li>
+<li><b>Obverse or Reverse</b>: which side you are working on.</li>
+<li><b>Find a coin</b> by its name. See <a href="#find">Find a coin</a>.</li>
+<li><b>The dies</b>, with the number of coins. A flag ⚑ means that something in this die is waiting under To Review. Reverse dies are listed under the obverse die they are used with.</li>
+<li><b>To Review</b>: the places where the app is not sure. See <a href="#review">To Review</a>.</li>
+<li><b>The coins of the die.</b> Click one, then another, to compare them. The number under a coin is its matches with the first coin you clicked.</li>
+<li><b>Actions</b>: move the coin, join dies and so on. A right-click on a coin opens the same menu.</li>
+<li><b>The two coins you compare.</b> Click the picture to see it large.</li>
+<li><b>Your answer.</b></li>
+<li><b>Undo</b>, and the <b>Study</b> menu: new study, open, add coins, export, die names, these instructions (they open at the page you are on).</li>
+</ol>
+</section>
+
+<section id="find"><h2>Find a coin</h2>
+<div class="two" style="grid-template-columns:minmax(0,290px) 1fr">
+<figure><img src="images/find.jpg" width="290" height="400" loading="lazy" alt="The search field with 1 of 10 matches"></figure>
+<div><p>Press <kbd>⌘ F</kbd>, type a name or a part of it, and press <kbd>Return</kbd>. The app opens the die of that coin and selects the coin. The arrows go through all the matches.</p>
+<p>A part of the number is enough: <code>581</code> finds <code>CANA-05810</code>, <code>CANA-05811</code> and so on.</p></div>
+</div>
+</section>
+
+<section id="compare"><h2>Compare two coins</h2>
+<p>Click one coin and then another. Or click one of the two boxes at the top right and type a coin’s name.</p>
+<div class="two">
+<figure><img src="images/compare.jpg" width="467" height="700" loading="lazy" alt="The compare panel with twelve numbered places"></figure>
+<ol class="nums">
+<li><b>First and Second</b>: click a box to type the name of another coin.</li>
+<li><b>Larger view</b>: both coins in a big window, with zoom.</li>
+<li><b>The coins.</b> The second one is turned and sized to fit the first.</li>
+<li><b>‹ ›</b>: compare the first coin with the next one of this die, best match first.</li>
+<li><b>Side by side, Overlay, Blink.</b></li>
+<li><b>Matches</b>: how many details lie in the same places on both coins.</li>
+<li><b>Same die</b>: if the coins are in two dies, the dies are joined. When there are more coins, the app first asks whether to join the dies or to move only this coin.</li>
+<li><b>Different dies</b>: if the coins are in one die, it is split. Each coin goes with the half it fits better.</li>
+<li><b>Same die, re-engraved…</b>: one die that was cut again. See <a href="#recut">Re-engraved dies</a>.</li>
+<li><b>Not sure, ask later</b>: puts the pair under To Review.</li>
+<li><b>Same specimen</b>: two photos of one coin. See <a href="#specimen">Same specimen</a>.</li>
+<li><b>Line up by hand…</b> for coins that do not lie on each other. See <a href="#hand">Line up by hand</a>.</li>
+</ol>
+</div>
+<h4>Overlay and Blink</h4>
+<div class="two">
+<figure><img src="images/overlay.jpg" width="467" height="700" loading="lazy" alt="Overlay: one coin lies on the other"></figure>
+<div><p><b>Overlay</b> lays one coin on the other. Move the slider to fade from the first to the second. With one die, letters and lines stay where they are. With two dies, some of them jump or double.</p>
+<p><b>Blink</b> changes between the two coins by itself. Look at one letter, then at the next. The eye notices very small movements, so this is the quickest test.</p>
+<p>What to look for is under <a href="#judge">Same die or not?</a></p></div>
+</div>
+<h4>Larger view</h4>
+<figure><img src="images/larger.jpg" width="1180" height="792" loading="lazy" alt="The large window with two coins laid over each other"><figcaption>Scroll or pinch to zoom, drag to move, double-click for the whole coin. The answer buttons are here too.</figcaption></figure>
+</section>
+
+<section id="judge"><h2>Same die or not?</h2>
+<h4>What your eyes look for</h4>
+<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/blink-still.jpg"><img src="images/blink.gif" width="860" height="484" loading="lazy" alt="Two pairs of coins blinking: with one die the letters stand still, with two dies they jump"></picture><figcaption>What <b>Blink</b> shows. Left: two coins of one die. Right: coins of two similar dies.</figcaption></figure>
+<p>Watch the <b>places</b> of things: the gap between two letters, a letter and the hair, a dot and the border. Wear, light and a weak strike change how a detail looks, but not where it is.</p>
+<ul>
+<li><b>Same die</b>: letters, dots and lines lie in the same places all over the coin, even when one coin is much more worn.</li>
+<li><b>Different dies</b>: some things fit, but others jump when you blink. One clear difference in the place of a letter is enough, unless the coin was struck twice: then parts of the design are doubled or shifted.</li>
+<li><b>Same places, but part of the design is new</b>: perhaps a <a href="#recut">re-engraved die</a>.</li>
+<li><b>Everything jumps the same way</b>: the coins are only not lined up well. Use <a href="#hand">Line up by hand</a>.</li>
+</ul>
+<h4>What the app says</h4>
+<p>When you <a href="#other">compare a coin with another die</a>, the app says how well it fits:</p>
+<div class="wrap"><table>
+<tr><th>The app says</th><th>What it means</th><th>How often it was the same die</th></tr>
+<tr><td><b>Strong match</b></td><td>It fits this die at least 1½ times as well as any other die.</td><td>99 of 100</td></tr>
+<tr><td><b>Possible match</b></td><td>It fits this die a little better than the others.</td><td>about 1 in 3 or 4</td></tr>
+<tr><td><b>Weak match</b></td><td>Another die fits about as well, or better.</td><td>fewer than 1 in 10</td></tr>
+<tr><td><b>No real match</b></td><td>Hardly any detail lies in the same place.</td><td></td></tr>
+</table></div>
+<p>The last column was measured on 3,179 answers in ten studies, most of them of silver coins.</p>
+<p>Why not simply “more than 200 matches”? Because it depends on the type. Different dies of one careful engraver can share hundreds of matches, while two worn coins of one die may share only fifty. So the app compares each die with the next best one. If your own answers show that “strong” is often wrong in your study, the app stops using the word there.</p>
+<div class="tip"><p><b>The number is a hint, your eyes decide.</b> A strong match still deserves a blink. A weak one may be right when a coin is worn or badly photographed.</p></div>
+</section>
+
+<section id="strong"><h2>Accept strong matches</h2>
+<p>In a big study some coins of one die start out in two dies, although their match is beyond doubt. The link <span class="b">Accept … strong…</span> next to To Review lists them, so you can join them in one go.</p>
+<figure><img src="images/strong.jpg" width="760" height="240" loading="lazy" alt="The list of strong matches with tick boxes"></figure>
+<ul>
+<li>Click a line to tick or untick it. Double-click it to see the two coins in the main window.</li>
+<li>Look at a few before you accept them all. <kbd>⌘ Z</kbd> takes the whole step back.</li>
+<li>What you accept is also listed under <i>Check automatic joins</i>, so you can look at it later.</li>
+</ul>
+</section>
+
+<section id="review"><h2>To Review</h2>
+<div class="two">
+<figure><img src="images/to-review.jpg" width="290" height="160" loading="lazy" alt="The To Review list"><figcaption>Click ▸ to open a group, then click a line: the two coins appear on the right.</figcaption></figure>
+<div><p>This list holds the places where the app may be wrong or needs you. Work through it on both sides, Obverse and Reverse, and the study is in good shape. An answered line leaves the list.</p></div>
+</div>
+<div class="wrap"><table>
+<tr><th>Group</th><th>What to do</th></tr>
+<tr><td>Asked to check</td><td>Pairs you put here with <i>Not sure, ask later</i>.</td></tr>
+<tr><td>Your answers disagree</td><td>You said one thing about this pair, but the dies now say another. Answer again; the new answer counts.</td></tr>
+<tr><td>Check automatic joins</td><td>Coins that were joined without you looking, for example by <i>Accept strong matches</i>.</td></tr>
+<tr><td>New specimens</td><td>Coins you added. The app put each where it fits best. Confirm it.</td></tr>
+<tr><td>Sides swapped?</td><td>The photo may show the reverse on the left. Click it and answer <i>Yes, obverse</i> or <i>No, it’s the reverse…</i></td></tr>
+<tr><td>Same specimen?</td><td>Two photos that are nearly identical: probably one coin, sold twice.</td></tr>
+<tr><td>Possibly the same die</td><td>Two dies whose coins match as strongly as coins of one die.</td></tr>
+<tr><td>Possibly two dies</td><td>A die in which one pair of coins looks only a little alike.</td></tr>
+<tr><td>Possible die link missed</td><td>A coin that fits another die almost as well as its own.</td></tr>
+<tr><td>Singletons to check</td><td>A coin that is alone, but looks fairly like a coin in another die.</td></tr>
+<tr><td>No match found</td><td>Coins that match nothing. You need not do anything. <i>Clear this list</i> when you have seen it.</td></tr>
+</table></div>
+<p>Rest the mouse on a group’s name to read this in the app.</p>
+</section>
+
+<section id="other"><h2>One coin against other dies</h2>
+<p>To find out where a coin belongs, click it and choose <span class="b">Actions › Compare with other dies</span>. The coin stays on top. The app shows the die that fits best; click any other die on the left to try that one.</p>
+<figure><img src="images/pinned.jpg" width="1280" height="832" loading="lazy" alt="One coin stays on top while the coins of another die are shown below it"></figure>
+<p><span class="b">✓ Same die</span> puts the coin there. <span class="b">✕ Stop comparing with it</span> goes back.</p>
+</section>
+
+<section id="move"><h2>Move coins, join and split dies</h2>
+<div class="wrap"><table>
+<tr><th>You want to</th><th>Do this</th></tr>
+<tr><td>Move a coin</td><td>Click it, then <span class="b">Actions › Move to another die…</span></td></tr>
+<tr><td>Move several coins</td><td>Hold <kbd>⌘</kbd> and click them, then the same.</td></tr>
+<tr><td>Take a coin out</td><td>The same window: choose <b>A new die</b>, at the top of the list.</td></tr>
+<tr><td>Join two dies</td><td>Compare a coin of each and click <span class="b">✓ Same die</span>. Or <span class="b">Actions › Merge into another die…</span></td></tr>
+<tr><td>Split a die</td><td>Compare two of its coins that do not belong together and click <span class="b">✗ Different dies</span>.</td></tr>
+<tr><td>Find the photo file</td><td>Click the coin, then <span class="b">Actions › Show in Finder</span></td></tr>
+</table></div>
+<figure><img src="images/move.jpg" width="900" height="732" loading="lazy" alt="The window for moving a coin: the dies with their best match"><figcaption>The dies are listed with the best match first. <b>Show me the best ones, one after the other</b> takes you through them.</figcaption></figure>
+<p>If a move goes against an answer you gave before, the app asks first.</p>
+</section>
+
+<section id="undo"><h2>Undo</h2>
+<p><kbd>⌘ Z</kbd> takes back your last step, and then the one before it, up to 200 steps since you opened the study. <kbd>⇧ ⌘ Z</kbd> does it again. The line at the bottom of the window tells you what was undone.</p>
+<p>Undo works on the Dies and Stages pages. After coins are added, taken out or renamed, you cannot go back to before that.</p>
+</section>
+
+<section id="swap"><h2>Obverse and reverse swapped</h2>
+<p>If a photo shows the reverse on the left, click the coin and choose <span class="b">Actions › Obverse and reverse are swapped…</span></p>
+<figure><img src="images/swap.jpg" width="620" height="387" loading="lazy" alt="The photo as it is, and with the sides exchanged"></figure>
+<ul>
+<li><b>Fix in study only</b>: your photo stays as it is.</li>
+<li><b>Fix the photo file too</b>: the photo is rewritten with its halves exchanged. The original is kept in the study folder, under “Original photos”. This is the only button in the app that changes a photo.</li>
+</ul>
+</section>
+
+<section id="hand"><h2>Line up by hand</h2>
+<p>With very worn or weakly struck coins the app may not manage to lay one on the other. Click <span class="b">Line up by hand…</span>, then click a sharp detail on the left coin and <b>the same detail</b> on the right one: a dot, the end of a letter, a crack.</p>
+<figure><img src="images/byhand.jpg" width="888" height="592" loading="lazy" alt="Two points marked on each coin"></figure>
+<p>Two points are enough, three or more far apart are better. Click <span class="b">Line them up</span>. The app remembers this for the pair.</p>
+</section>
+
+<section id="specimen"><h2>Same specimen, two photos</h2>
+<p>A coin that was sold twice should count once. Compare its two photos and click <span class="b">Same specimen</span>. For three or more photos, hold <kbd>⌘</kbd>, click them all, then click <span class="b">Same specimen</span>.</p>
+<p><span class="b">Study › Same specimens</span> lists every pair you marked, and lets you take it back.</p>
+<figure><img src="images/same.jpg" width="900" height="300" loading="lazy" alt="The list of same specimens"><figcaption>Shown with invented coins.</figcaption></figure>
+</section>
+
+<section id="recut"><h2>Re-engraved dies</h2>
+<p>Sometimes a worn die was cut again and used further. The letters and dots of two coins then lie on each other exactly, but part of the design is new. It is <b>one die in two states</b>, not two dies.</p>
+<ol>
+<li>Compare a coin of each state and click <span class="b">Same die, re-engraved…</span></li>
+<li>The app makes one average picture from the coins of each state. Wear and scratches fade, so what was cut again stands out. <b>Blink</b> shows it best.</li>
+<li>Say which came first. The older state is usually more worn; the new lines are sharp and often deeper.</li>
+</ol>
+<figure><img src="images/re-engraved.jpg" width="880" height="752" loading="lazy" alt="Two averaged pictures of one die and the question: which came first?"><figcaption>Shown with invented coins.</figcaption></figure>
+<p>The two dies become one and count as one. The coins get a small 1 (before) or 2 (after), also in the export. <span class="b">I don’t know yet</span> joins nothing and puts the pair under To Review.</p>
+<figure><img src="images/stage-numbers.jpg" width="1280" height="832" loading="lazy" alt="The coins of a re-engraved die with a green 1 or an orange 2"></figure>
+<p>Click the same link again on such a pair to swap before and after, or to take the note back.</p>
+</section>
+
+<section id="star"><h2>Best example ★</h2>
+<p>Move the mouse over a coin and click the star in its corner to mark it as the best-looking example of its die. It is then shown first, and its photo stands for the die on the Sequence and Links pages. Without a star the app takes the clearest coin.</p>
+</section>
+
+<section id="stages"><h2>Stages of a die</h2>
+<p>A die that cracked, was repaired or was cut again struck coins that differ in one place. On the <b>Stages</b> page you find that place and sort the coins. It lists the obverse dies that have two or more coins, the largest first.</p>
+<h4>1. Look</h4>
+<p>Flip through the coins with <kbd>←</kbd> and <kbd>→</kbd>. They are turned and sized to lie on each other, so the design stands still and a change stands out. Scroll to zoom in. Then <b>click the place that changes</b>. If nothing changes, click <span class="b">No change on this die</span>.</p>
+<figure><img src="images/stages-look.jpg" width="1280" height="832" loading="lazy" alt="Step 1: the coins of a die one by one"><figcaption>Shown with invented coins.</figcaption></figure>
+<h4>2. Sort</h4>
+<p>You see each coin enlarged at that place, between an example of group A and one of group B. Press <kbd>←</kbd> when it looks like A, <kbd>→</kbd> when it looks like B, and <kbd>↓</kbd> when you can’t tell. The space bar shows the whole coin.</p>
+<figure><img src="images/stages-sort.jpg" width="1280" height="832" loading="lazy" alt="Step 2: does this coin look like A or like B?"></figure>
+<p>Click a coin in the strip at the bottom to change its answer. <span class="b">Use as the example</span> picks a clearer example.</p>
+<h4>3. Check</h4>
+<p>All the coins of a stage are blended into one picture, so the wear of single coins fades and the die remains. If the right one came first, click <span class="b">Swap</span>. If the die changed again somewhere else, click <span class="b">+ Another place that changes</span>, and you get one more stage.</p>
+<figure><img src="images/stages-check.jpg" width="1280" height="832" loading="lazy" alt="Step 3: three stages of a die that cracked"></figure>
+<p>A crack only grows, so the coins with the longer crack are later. That also helps with the <a href="#sequence">Sequence</a>.</p>
+</section>
+
+<section id="sequence"><h2>Sequence</h2>
+<p>Two obverse dies that share a reverse die were in use at about the same time. From these shared reverses the app works out the most likely order.</p>
+<figure><img src="images/sequence.jpg" width="1280" height="832" loading="lazy" alt="The obverse dies of a chain in order, with the reverse dies they share"></figure>
+<ul>
+<li><b>Left</b>, from top to bottom: the obverse dies. <b>Right</b>: the reverse dies that two or more of them share. A thicker line means more coins.</li>
+<li>A <b>solid mark</b> between two obverse dies: the shared reverses fix that they are neighbours. A <b>dotted</b> one: another order would fit just as well.</li>
+<li><b>Click a die</b> to see its links. Double-click opens it on the Dies page.</li>
+<li><b>Drag</b> an obverse die up or down when you know better. It gets a ✓ and stays there.</li>
+</ul>
+<h4>Which end is earlier?</h4>
+<p>The links give the order, but not its direction. For that, click <span class="b">Which end is earlier?…</span> You see one shared reverse die at a time, as it looks on the coins of its two obverse dies. Where the reverse is fresher (sharper, fewer cracks), the coins were struck first.</p>
+<figure><img src="images/which-first.jpg" width="960" height="912" loading="lazy" alt="The same reverse die on coins of two obverse dies"></figure>
+<p>Green arrows on the Sequence page are answers that agree with the order shown, red ones disagree. If most disagree, click <span class="b">Turn the chain around</span>.</p>
+<h4 id="types">Which type came first?</h4>
+<p>If you keep each type in its own folder, directly in the photo folder, and one obverse die was used for two types, this page also offers <span class="b">Which type came first?…</span> It works in the same way, with the wear of the obverse die. If your folders are sales or collections, ignore it.</p>
+<div class="tip"><p>Treat the result as a proposal. A few coins can link dies by chance, and old dies were sometimes used again.</p></div>
+</section>
+
+<section id="links"><h2>Links</h2>
+<p>Three ways to see which obverse and reverse dies were used together. Obverse dies are green, reverse dies red.</p>
+<h4>Network</h4>
+<p>Every die is a dot, every die pair a line. Dies that belong together form a group. Choose <b>Photos</b> to see coins instead of dots.</p>
+<figure><img src="images/network-photos.jpg" width="1280" height="832" loading="lazy" alt="The die-link network with coin photos"></figure>
+<h4>Diagonal</h4>
+<p>A table: obverse dies down the side, reverse dies along the top, and the number of coins in each square. The dies are ordered so that the squares run down the diagonal, which shows how use moved on from die to die.</p>
+<figure><img src="images/diagonal.jpg" width="1280" height="832" loading="lazy" alt="The diagonal table"></figure>
+<h4>Diagram</h4>
+<p>The classic die-link diagram: reverse dies above, obverse dies below. A long chain is cut into rows. A dashed line with a number then leads to a die in another row; point at the die to see the whole line.</p>
+<figure><img src="images/diagram.jpg" width="1280" height="832" loading="lazy" alt="The die-link diagram"></figure>
+<h4>One die</h4>
+<p>Click a die to see it with its partners only.</p>
+<figure><img src="images/one-die.jpg" width="1280" height="832" loading="lazy" alt="One obverse die with the seven reverse dies used with it"></figure>
+<ul>
+<li>Scroll to zoom, drag to move, <span class="b">Fit</span> to see everything.</li>
+<li><b>Shared only</b> hides the reverse dies that are used with just one obverse die.</li>
+<li>The menu in the middle shows one group of linked dies at a time.</li>
+<li><span class="b">Find a die or coin</span>: type 12, Ob 12, r5 or a coin’s name.</li>
+<li><span class="b">Save…</span> writes a picture (PNG, SVG), a table (CSV) or, for the Diagram, a PDF for printing.</li>
+</ul>
+</section>
+
+<section id="numbers"><h2>What the numbers mean</h2>
+<div class="wrap"><table>
+<tr><th>On the Links page</th><th>Meaning</th></tr>
+<tr><td>Dies found</td><td>The dies in your study.</td></tr>
+<tr><td>Coins per die</td><td>The average number of coins for one die. The higher, the more complete the picture.</td></tr>
+<tr><td>Likely dies in all</td><td>How many dies were probably used for these coins, including those you have not seen, with a range (Esty 2011).</td></tr>
+<tr><td>Coverage</td><td>The share of all the coins struck that came from dies you know already.</td></tr>
+<tr><td>The bars</td><td>How many dies are known from one coin, from two, and so on. Click a bar to see its dies.</td></tr>
+</table></div>
+<p>These estimates suppose that your coins are a random sample. Coins from auctions and collections are not quite that, so read them as rough. When there are too few coins, the app says so under <span class="b">What do these numbers mean?</span></p>
+</section>
+
+<section id="names"><h2>Die names</h2>
+<p>Dies are called <b>Ob 12</b> and <b>Re 5</b>. Under <span class="b">Study › Die names</span> you can choose O12 / R5, A12 / P5 (anvil and punch) or your own letters. The app then uses them in every study, chart and export.</p>
+</section>
+
+<section id="export"><h2>Export</h2>
+<p><span class="b">Study › Export folders…</span> writes copies of your photos, sorted by die, to a place you choose. Your own photos stay where they are.</p>
+<pre>Example coins dies
+├─ Example coins die study.csv          every coin with its dies, stages and file
+├─ Example coins die link table.csv     obverse dies × reverse dies
+├─ Example coins die links.svg          the die-link diagram
+├─ Ob 1
+│  ├─ Re 1
+│  │  ├─ Ob 1 / Re 1a coin 05.jpg       the photo
+│  │  ├─ OBVs                           obverses, lined up with each other
+│  │  └─ REVs                           reverses, lined up with each other
+│  └─ Re 2 …
+└─ Ob 2 …</pre>
+<p>The CSV files open in Numbers and Excel. In the folders OBVs and REVs the coins of a die lie at the same size and angle, so you can flip through them with the arrow keys in Finder’s Quick Look.</p>
+<p>If numbers are missing because dies were joined, the app asks whether to number them again first. Do that before you publish, not while others already use your numbers.</p>
+</section>
+
+<section id="help"><h2>Problems and answers</h2>
+<details><summary>The Mac says it cannot check the app, or that the app is damaged</summary><p>See <a href="#install">Install and first opening</a>, steps 3 and 4. If it says “damaged”, the download was not complete: delete it and download it again.</p></details>
+<details><summary>It says that I need a newer macOS</summary><p>The ready-made app needs macOS 26 or newer. On an older Mac with an Apple chip you can run it from the source code; see the README.</p></details>
+<details><summary>Does it work on Windows, or on an older Mac with an Intel chip?</summary><p>No. It was made and tested only on Macs with an Apple chip.</p></details>
+<details><summary>All obverses and reverses are mixed up</summary><p>The app expects the obverse on the left. If your photos are the other way round, or show one side each, click <span class="b">Not right? Change…</span> before you start. For single photos see <a href="#swap">Obverse and reverse swapped</a>.</p></details>
+<details><summary>A coin is cut out badly</summary><p>This happens with busy backgrounds, shadows and holders. Crop the photo closer to the coin, or put it on a plain background, and save it under the same name. The app notices the change and offers to compare it again.</p></details>
+<details><summary>Many coins of one die are in different dies</summary><p>Usually the coins are worn or the photos small. Use <a href="#strong">Accept strong matches</a> first, then <a href="#review">To Review</a>. For the rest, <a href="#other">compare a coin with the other dies</a>.</p></details>
+<details><summary>Different dies are together in one</summary><p>Compare two coins that clearly differ and click <span class="b">✗ Different dies</span>. The app splits the die between them. Repeat this if there are more than two.</p></details>
+<details><summary>The two coins do not lie on each other</summary><p>Use <a href="#hand">Line up by hand</a>. If even that does not work, they are probably from different dies.</p></details>
+<details><summary>The app says that the coin photos are not where they were</summary><p>The photo folder was moved or renamed, or you are on another Mac. Choose the photo folder again: the one you chose when you made the study. Your dies and answers are kept.</p></details>
+<details><summary>The app finds no photos in my folder</summary><p>It reads jpg, png, tif and webp. Photos straight from an iPhone are often HEIC: open them in Preview and choose <span class="b">File › Export…</span>, format JPEG. If the format is right, look in <b>System Settings › Privacy &amp; Security › Files and Folders</b> whether Die Study may open that folder.</p></details>
+<details><summary>Some photos are not included</summary><p>After you open a study, the line at the bottom of the window says so. The app could not read these files, or found no coin in them. <a href="#export">Export</a> lists them in “Photos not included.txt”. Crop them, or save them again as JPEG, and the app offers them again.</p></details>
+<details><summary>The app needs a lot of disk space</summary><p>The working files of large studies can grow to some gigabytes. You may delete the folder <code>~/Library/Caches/Die Study</code> while the app is closed.</p></details>
+<details><summary>Something went wrong. What should I send?</summary><p>Say what you did and what you saw, with a screenshot if you can. The file <code>errors.log</code> in <code>~/Library/Application Support/Die Study</code> helps too. It can contain names of your folders, so look at it before you send it.</p></details>
+</section>
+
+<section id="keys"><h2>Keys and mouse</h2>
+<div class="wrap"><table>
+<tr><th>Where</th><th>Key or mouse</th><th>What it does</th></tr>
+<tr><td>Everywhere</td><td><kbd>⌘ F</kbd></td><td>Find a coin</td></tr>
+<tr><td></td><td><kbd>⌘ Z</kbd> &nbsp; <kbd>⇧ ⌘ Z</kbd></td><td>Undo, do it again</td></tr>
+<tr><td></td><td><kbd>Esc</kbd></td><td>Close a window</td></tr>
+<tr><td>Dies</td><td>Click, click</td><td>Compare two coins</td></tr>
+<tr><td></td><td><kbd>⌘</kbd> + click</td><td>Select several coins</td></tr>
+<tr><td></td><td>Right-click a coin</td><td>The Actions menu</td></tr>
+<tr><td></td><td>Click the star</td><td>Best example of the die</td></tr>
+<tr><td>Larger view</td><td>Scroll or pinch, drag, double-click</td><td>Zoom, move, whole coin</td></tr>
+<tr><td>Stages</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Look: flip through the coins. Sort: like A, like B</td></tr>
+<tr><td></td><td><kbd>↓</kbd> &nbsp; <kbd>space</kbd></td><td>Sort: can’t tell, whole coin</td></tr>
+<tr><td>Which end is earlier?</td><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Left fresher, right fresher, same wear, can’t tell</td></tr>
+<tr><td>Links</td><td>Scroll, drag, click a die</td><td>Zoom, move, see its partners</td></tr>
+</table></div>
+</section>
+
+<section id="words"><h2>Words used here</h2>
+<div class="wrap"><table>
+<tr><td><b>Die</b></td><td>The engraved stamp that struck one side of a coin.</td></tr>
+<tr><td><b>Specimen</b></td><td>One actual coin. It can appear in several photos.</td></tr>
+<tr><td><b>Match</b></td><td>A detail that the app finds at the same place on two coins.</td></tr>
+<tr><td><b>Singleton</b></td><td>A die known from only one coin.</td></tr>
+<tr><td><b>Die pair</b></td><td>An obverse and a reverse die that were used together on a coin.</td></tr>
+<tr><td><b>Die link</b></td><td>Two obverse dies are linked when they share a reverse die, and the other way round.</td></tr>
+<tr><td><b>Chain, group</b></td><td>All the dies that are linked with each other, directly or through others.</td></tr>
+<tr><td><b>Stage, state</b></td><td>How a die looked during a part of its use, for example before and after it cracked.</td></tr>
+</table></div>
+</section>
+
+<section id="files"><h2>Where everything is saved</h2>
+<div class="wrap"><table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Your study</td><td>The folder “Die Study” inside the photo folder: <code>study.json</code> and a file <code>scores-….npz</code>. They belong together.</td></tr>
+<tr><td>Working files</td><td><code>~/Library/Caches/Die Study</code>. They make the app fast. You may delete them; the app makes them again when it needs them.</td></tr>
+<tr><td>Settings, error log, backups</td><td><code>~/Library/Application Support/Die Study</code>. In <code>Backups</code> the app keeps a copy of <code>study.json</code> before big steps, such as <i>Accept strong matches</i> or new names.</td></tr>
+</table></div>
+<p><b>Backup, or another Mac:</b> copy the whole photo folder with the folder “Die Study” in it. Open it there with <span class="b">Open another study…</span> The same works through iCloud Drive, Google Drive or Dropbox. Only one person should have the study open at a time.</p>
+<p><b>To remove the app:</b> drag it to the Trash, and with it the two Library folders above. Your studies stay.</p>
+</section>
+
+<section id="how"><h2>How the app decides</h2>
+<ol>
+<li>Each coin is cut out of its photo and brought to the same size.</li>
+<li>A neural network (XFeat) marks thousands of small details on it.</li>
+<li>For every two coins, the app looks for details that agree, and keeps only those that fit <b>one</b> way of laying one coin on the other. Their number is what you see as “matches”.</li>
+<li>Worn coins have fewer matches with everything, so each number is weighed against the coin’s own best matches.</li>
+<li>Coins that match each other well are gathered into dies.</li>
+<li>A second network (LoFTR) helps to line up difficult pairs on the screen.</li>
+</ol>
+<p>The same photos give the same result each time. The networks were trained on ordinary photos, not on coins, and they do not learn from your study.</p>
+<p>The idea follows C. Cornet and others, <a href="https://arxiv.org/abs/2407.20876">“Automatic Die Studies for Ancient Numismatics”</a> (2024).</p>
+</section>
+
+<section id="feedback"><h2>Tell us what you think</h2>
+<p>This is a first version, and it was made with a few series of coins. Your experience with others is worth a lot. The most useful things to tell us:</p>
+<ol>
+<li>Which coins did you study, and how many?</li>
+<li>Where did you get stuck, or did not know what to click?</li>
+<li>How often were the proposed dies right? Did it join too much, or too little?</li>
+<li>What did you look for and not find?</li>
+<li>Would you use it for a publication? If not, what is missing?</li>
+</ol>
+<p>On the page where you found Die Study, open <b>Issues</b> and choose <b>Feedback after a first try</b>. That needs a free GitHub account. If somebody sent you the app, simply write to them. Please do not post photos that you may not share.</p>
+</section>
+
+<section id="credits"><h2>Credits and licence</h2>
+<p>© 2026 Aram Manasaryan<br>Published by ANRO, Armenian Numismatic Research Organization</p>
+<p>Die Study is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License</a>, version 3 or later. You may use, share and change it. If you share a changed version, share its code too. It comes without any warranty.</p>
+<p><b>Coin photos:</b> the photos of real coins in these pictures are shown to explain the method. They are shown with permission, belong to their owners and are not covered by the licence of the app. Numbers beginning with Z are those of the coin database zeno.ru.</p>
+<p>It is built with XFeat, LoFTR, Kornia, PyTorch, OpenCV, Pillow, NumPy, SciPy, scikit-learn, scikit-network, Python and Tcl/Tk. Their authors and licences are listed in the app under <span class="b">Study › Credits</span>.</p>
+<figure><img src="images/credits.jpg" width="755" height="599" loading="lazy" alt="The Credits window"></figure>
+</section>
+
+<footer>Die Study 0.9 · © 2026 Aram Manasaryan · Published by ANRO, Armenian Numismatic Research Organization</footer>
+</main>
+<script>
+const L=[...document.querySelectorAll('nav a')],N=document.getElementById('nav');
+document.getElementById('menu').onclick=()=>N.classList.toggle('open');
+const S=L.map(a=>document.querySelector(a.getAttribute('href')));let on=null;
+function mark(){let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.3)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=S.length-1;if(k!==on){if(on!==null)L[on].classList.remove('on');L[k].classList.add('on');on=k;if(getComputedStyle(N).position==='fixed'){const r=L[k].getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)N.scrollTop+=r.top-innerHeight/2}}}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+L.forEach(a=>a.addEventListener('click',()=>N.classList.remove('open')));
+</script>
+</body>
+</html>

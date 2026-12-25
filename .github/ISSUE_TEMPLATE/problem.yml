@@ -1,0 +1,14 @@
+name: Something does not work
+description: The app stopped, showed something wrong, or did not do what it should.
+title: "Problem: "
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: "What did you do, and what happened?", description: "A screenshot helps. Please do not post photos that you may not share."}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: "What did you expect?"}
+  - type: input
+    attributes: {label: "Version of Die Study and of macOS", description: "In the app: Study › Credits. For macOS: Apple menu › About This Mac."}
+  - type: textarea
+    attributes: {label: "The end of errors.log, if there is one", description: "The file is in ~/Library/Application Support/Die Study. It can contain names of your folders, so look at it first."}

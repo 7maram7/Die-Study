@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: If you use Die Study in your research, please cite it as below.
+type: software
+title: Die Study
+version: 0.9.0
+abstract: A Mac app that helps numismatists find which coins were struck from the same dies, using photos, and study die links, die sequences and the stages of a die.
+authors:
+  - family-names: Manasaryan
+    given-names: Aram
+license: GPL-3.0-or-later
+keywords: [numismatics, die study, coins, die links]
+preferred-citation:
+  type: software
+  title: Die Study
+  version: 0.9.0
+  year: 2026
+  authors:
+    - family-names: Manasaryan
+      given-names: Aram
+  publisher:
+    name: "ANRO, Armenian Numismatic Research Organization"
+references:
+  - type: article
+    title: Automatic Die Studies for Ancient Numismatics
+    year: 2024
+    url: https://arxiv.org/abs/2407.20876
+    notes: The method of counting matching details and grouping coins into dies.
+    authors:
+      - {family-names: Cornet, given-names: Clément}
+      - {family-names: Aumaître, given-names: Héloïse}
+      - {family-names: Besançon, given-names: Romaric}
+      - {family-names: Olivier, given-names: Julien}
+      - {family-names: Faucher, given-names: Thomas}
+      - {family-names: Le Borgne, given-names: Hervé}

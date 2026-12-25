@@ -1,0 +1,10 @@
+# What Die Study needs to run (Python 3.12 with Tk, Mac with an Apple chip). Installed by setup_env.sh.
+torch==2.2.2
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.1
+scikit-network==0.33.5
+opencv-python==4.11.0.86
+pillow==12.3.0
+kornia==0.8.1
+kornia_rs==0.2.0

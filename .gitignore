@@ -1,0 +1,13 @@
+# the Python environment and what a build makes
+.venv/
+__pycache__/
+*.pyc
+build/work/
+build/dist/
+build/*.zip
+build/*.log
+# studies and photos of your own do not belong here
+Die Study/
+study.json
+scores-*.npz
+.DS_Store
