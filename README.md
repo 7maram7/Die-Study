@@ -6,7 +6,7 @@
 
 You choose a folder of coin photos. The app compares every coin with every other, on both sides, and proposes the dies. You check the proposals with overlay and blink, and decide. Then the same study shows you die links, the likely sequence of the dies, and estimates of how many dies there were.
 
-![The main window: dies on the left, the coins of a die in the middle, two coins laid over each other on the right](docs/images/overlay-wide.jpg)
+![The main window: dies on the left, the coins of a die in the middle, two coins laid over each other on the right](https://7maram7.github.io/Die-Study/images/overlay-wide.jpg)
 
 *A real study: 79 billon deniers of Levon V, king of Cilician Armenia (1374–1375).*
 
@@ -24,9 +24,9 @@ You choose a folder of coin photos. The app compares every coin with every other
 
 **Blink** makes the difference visible: with one die the letters stand still, with two dies they jump.
 
-![Two pairs of coins blinking: one die on the left, two dies on the right](docs/images/blink.gif)
+![Two pairs of coins blinking: one die on the left, two dies on the right](https://7maram7.github.io/Die-Study/images/blink.gif)
 
-![The die-link network with photos](docs/images/network-photos.jpg)
+![The die-link network with photos](https://7maram7.github.io/Die-Study/images/network-photos.jpg)
 
 Everything runs on your Mac. No photo is uploaded, no account is needed, and there are no costs.
 
